@@ -1,0 +1,122 @@
+/* Theme CSS Variables */
+:root {
+  /* Light Theme (Default) */
+  --bg: #ffffff;
+  --surface: #f7f6f4;
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #0ea5a4;
+  --accent: #f97316;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 20px 40px rgba(16, 24, 40, 0.12);
+  --border: #e5e7eb;
+  --hover: #f3f4f6;
+}
+
+.theme-dark {
+  --bg: #0b0f13;
+  --surface: #071024;
+  --text: #e6eef6;
+  --muted: #9aa7b2;
+  --primary: #06b6d4;
+  --accent: #fb923c;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.4);
+  --border: #374151;
+  --hover: #1f2937;
+}
+
+.theme-summer {
+  --bg: #fffaf5;
+  --surface: #fff4e6;
+  --text: #102a43;
+  --muted: #52606d;
+  --primary: #1fb6ff;
+  --accent: #ff7a59;
+  --shadow: 0 8px 24px rgba(255, 122, 89, 0.15);
+  --shadow-lg: 0 20px 40px rgba(255, 122, 89, 0.2);
+  --border: #fbbf24;
+  --hover: #fef3c7;
+}
+
+/* Base styles using CSS variables */
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: colors 300ms;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+.bg-surface {
+  background-color: var(--surface);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.border-theme {
+  border-color: var(--border);
+}
+
+.shadow-theme {
+  box-shadow: var(--shadow);
+}
+
+.shadow-theme-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+.rounded-theme {
+  border-radius: var(--radius);
+}
+
+.hover-surface {
+  transition: background-color 200ms;
+}
+
+.hover-surface:hover {
+  background-color: var(--hover);
+}
+
+.bg-primary-90 {
+  background-color: rgba(14, 165, 164, 0.9);
+}
+
+.theme-dark .bg-primary-90 {
+  background-color: rgba(6, 182, 212, 0.9);
+}
+
+.theme-summer .bg-primary-90 {
+  background-color: rgba(31, 182, 255, 0.9);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-[var(--surface)];
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[var(--muted)] rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-[var(--primary)];
+}
